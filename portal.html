@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanta School Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--bg:#f6f4ee;--ink:#1d2b24;--green:#1f5d46;--gold:#e0a82e;--card:#fff;--line:#d9d5c8;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#14201b;--ink:#eef0e8;--green:#59b78f;--gold:#e0a82e;--card:#1d2d26;--line:#34483f;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--green);color:#fff;padding:18px 16px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:1.3rem}
+header a{color:#fff;font-size:.9rem}
+main{max-width:560px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.1rem}
+label{display:block;font-size:.9rem;margin:10px 0 4px}
+input,select{width:100%;padding:11px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+button{padding:11px 16px;font:inherit;border:0;border-radius:6px;background:var(--green);color:#fff;cursor:pointer;margin-top:12px}
+button.link{background:none;color:var(--green);padding:0;text-decoration:underline;margin:10px 0 0}
+button.out{background:var(--gold);color:#1d2b24;float:right;margin:0}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line);font-size:.95rem}
+.msg{min-height:1.4em;margin-top:10px;font-size:.9rem}
+.err{color:var(--err)}
+.hide{display:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><h1>Tanta School Portal</h1><a href="index.html">Back to school website</a></header>
+<main>
+
+<div id="auth" class="card">
+  <h2 id="authTitle">Sign in</h2>
+  <div id="nameBox" class="hide"><label for="fullName">Full name</label><input id="fullName" autocomplete="name"></div>
+  <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+  <label for="password">Password (6 or more characters)</label><input id="password" type="password" autocomplete="current-password">
+  <button id="authBtn">Sign in</button>
+  <br><button id="toggle" class="link">New student? Create an account</button>
+  <div id="authMsg" class="msg"></div>
+</div>
+
+<div id="app" class="hide">
+  <div class="card">
+    <button id="logout" class="out">Sign out</button>
+    <h2 id="hello"></h2>
+    <div id="roleLine"></div>
+  </div>
+
+  <div id="adminBox" class="card hide">
+    <h2>Add a result</h2>
+    <label for="stu">Student</label><select id="stu"></select>
+    <label for="subj">Subject</label><input id="subj">
+    <label for="term">Term</label><input id="term" placeholder="Term 1">
+    <label for="score">Score</label><input id="score" type="number" step="0.1">
+    <button id="addBtn">Save result</button>
+    <div id="addMsg" class="msg"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="resTitle">My results</h2>
+    <table><thead><tr id="resHead"></tr></thead><tbody id="resBody"></tbody></table>
+    <div id="resEmpty" class="msg"></div>
+  </div>
+</div>
+
+</main>
+<script>
+const SUPABASE_URL = "https://vwptotuilrywzprkhggv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_W3mOSzQ-pbxYEXBaaFQCGQ_a14ljfLs";
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let signUp = false, me = null, isAdmin = false;
+
+function esc(s){return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function say(el, text, bad){el.textContent = text; el.className = "msg" + (bad ? " err" : "")}
+
+$("toggle").onclick = () => {
+  signUp = !signUp;
+  $("authTitle").textContent = signUp ? "Create an account" : "Sign in";
+  $("authBtn").textContent = signUp ? "Create account" : "Sign in";
+  $("toggle").textContent = signUp ? "Already have an account? Sign in" : "New student? Create an account";
+  $("nameBox").classList.toggle("hide", !signUp);
+  say($("authMsg"), "");
+};
+
+$("authBtn").onclick = async () => {
+  const email = $("email").value.trim(), password = $("password").value;
+  if (!email || password.length < 6) return say($("authMsg"), "Enter your email and a password of 6 or more characters.", true);
+  say($("authMsg"), "Please wait...");
+  let r;
+  if (signUp) {
+    const full_name = $("fullName").value.trim();
+    if (!full_name) return say($("authMsg"), "Enter your full name.", true);
+    r = await db.auth.signUp({email, password, options:{data:{full_name}}});
+    if (!r.error && !r.data.session) return say($("authMsg"), "Account created. Check your email to confirm it, then sign in.");
+  } else {
+    r = await db.auth.signInWithPassword({email, password});
+  }
+  if (r.error) return say($("authMsg"), r.error.message, true);
+  start();
+};
+
+$("logout").onclick = async () => { await db.auth.signOut(); location.reload(); };
+
+async function start() {
+  const {data:{user}} = await db.auth.getUser();
+  if (!user) return;
+  me = user;
+  const {data:p} = await db.from("profiles").select("*").eq("id", user.id).single();
+  isAdmin = p && p.role === "admin";
+  $("auth").classList.add("hide");
+  $("app").classList.remove("hide");
+  $("hello").textContent = "Welcome, " + ((p && p.full_name) || user.email);
+  $("roleLine").textContent = isAdmin ? "Signed in as school admin" : "Signed in as student";
+  $("adminBox").classList.toggle("hide", !isAdmin);
+  if (isAdmin) {
+    const {data:list} = await db.from("profiles").select("id,full_name").neq("role","admin").order("full_name");
+    $("stu").innerHTML = (list||[]).map(s => `<option value="${esc(s.id)}">${esc(s.full_name || "Unnamed student")}</option>`).join("");
+  }
+  loadResults();
+}
+
+async function loadResults() {
+  let q = db.from("results").select("subject,term,score,student_id,profiles(full_name)").order("created_at",{ascending:false});
+  if (!isAdmin) q = q.eq("student_id", me.id);
+  const {data, error} = await q;
+  $("resTitle").textContent = isAdmin ? "All results" : "My results";
+  $("resHead").innerHTML = (isAdmin ? "<th>Student</th>" : "") + "<th>Subject</th><th>Term</th><th>Score</th>";
+  if (error) return say($("resEmpty"), error.message, true);
+  $("resBody").innerHTML = (data||[]).map(r =>
+    "<tr>" + (isAdmin ? `<td>${esc(r.profiles && r.profiles.full_name)}</td>` : "") +
+    `<td>${esc(r.subject)}</td><td>${esc(r.term)}</td><td>${esc(r.score)}</td></tr>`).join("");
+  say($("resEmpty"), (data||[]).length ? "" : "No results yet.");
+}
+
+$("addBtn").onclick = async () => {
+  const row = {student_id:$("stu").value, subject:$("subj").value.trim(), term:$("term").value.trim(), score:parseFloat($("score").value)};
+  if (!row.student_id || !row.subject || isNaN(row.score)) return say($("addMsg"), "Choose a student, then enter a subject and a score.", true);
+  const {error} = await db.from("results").insert(row);
+  if (error) return say($("addMsg"), error.message, true);
+  say($("addMsg"), "Result saved.");
+  $("subj").value = ""; $("score").value = "";
+  loadResults();
+};
+
+start();
+</script>
+</body>
+</html>
