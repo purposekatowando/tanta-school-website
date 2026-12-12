@@ -19,6 +19,11 @@ section{max-width:1180px;margin:0 auto;padding:82px 22px}.section-head{display:f
 .modal{position:fixed;inset:0;background:#1d100dc9;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:20px;padding:27px;box-shadow:0 25px 80px #0005}.dialog-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.dialog h3{color:var(--brown);font:600 27px Georgia;margin:0 0 7px}.dialog p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 20px}.close{border:0;background:#f6eee8;border-radius:9px;width:34px;height:34px;color:var(--brown);font-size:20px}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:750;color:#5a4032}.field input,.field select{width:100%;border:1px solid #e6d9cf;border-radius:10px;padding:12px;background:white;outline:none}.field input:focus,.field select:focus{border-color:#b78332;box-shadow:0 0 0 3px #e4b72f25}.full{width:100%;margin-top:10px}.hint{background:#fff7e6;border:1px solid #f0dfb6;border-radius:10px;padding:11px;color:#705122;font-size:12px;line-height:1.55;margin:14px 0}.result-card{background:#fffaf3;border:1px solid #efdfcd;border-radius:13px;padding:16px;margin-top:14px}.result-card h4{margin:0 0 8px;color:var(--brown)}.result-table{width:100%;border-collapse:collapse;font-size:13px}.result-table td,.result-table th{text-align:left;padding:9px 6px;border-bottom:1px solid #efdfcd}.result-table th{color:#8b6b50;font-size:11px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#2e211a;color:white;padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:50;font-size:13px}
 @media(max-width:800px){.nav{padding:10px 16px}.brand{min-width:0}.navlinks{display:none;position:absolute;top:72px;left:12px;right:12px;background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:var(--shadow);flex-direction:column;gap:17px}.navlinks.show{display:flex}.nav-actions .btn-light{display:none}.menu-btn{display:block}.hero{margin-top:15px;padding:0 13px}.hero-wrap{min-height:520px}.hero-copy{padding:34px 25px}.hero-wrap:before{background:linear-gradient(90deg,rgba(43,24,15,.88),rgba(43,24,15,.42))}.quick{padding:0 20px;grid-template-columns:1fr;margin-top:-18px}.quick-card{padding:14px}.section-head{display:block}.section-head p{margin-top:12px}.levels{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:1fr 1fr;grid-template-rows:180px 150px 150px}.gallery figure:first-child{grid-column:span 2;grid-row:auto}.portals{grid-template-columns:1fr}.footer-inner{display:block}.footer-inner small{display:block;margin-top:8px}}
 @media(max-width:430px){.brand img{width:40px;height:40px}.brand strong{font-size:13px}.nav-actions .btn-primary{padding:10px 11px;font-size:11px}.hero-copy{padding:30px 20px}h1{font-size:44px}.levels{gap:9px}.level{padding:16px}.gallery{grid-template-rows:160px 130px 130px}}
+
+.choices{max-width:1180px;margin:-34px auto 0;padding:0 42px;position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;gap:14px}.choice{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}.choice-top{display:flex;gap:14px;align-items:center}.choice h3{font:600 22px Georgia,serif;color:var(--brown);margin:0}.choice p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}.choice .row{display:flex;gap:9px;margin-top:15px}.choice input{flex:1;min-width:0;border:1px solid #e6d9cf;border-radius:10px;padding:12px;text-transform:uppercase;letter-spacing:.08em;outline:none}.choice input:focus{border-color:#b78332;box-shadow:0 0 0 3px #e4b72f25}
+.tabs{display:flex;gap:6px;margin-bottom:8px}.tabs button{flex:1;border:0;border-radius:9px;padding:10px;background:#f7eee7;color:var(--brown);font-weight:750}.tabs button.on{background:var(--brown);color:#fff}.dialog.wide{width:min(860px,100%)}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tablewrap{overflow-x:auto;margin:6px 0}.marks th{min-width:78px;font-size:10px}.marks th:first-child{min-width:150px}.marks td input{width:100%;border:1px solid #e6d9cf;border-radius:8px;padding:9px 6px;min-width:60px}.small{font-size:12px;color:var(--muted);margin:4px 0 12px}#printSheet{display:none}
+@media(max-width:800px){.choices{grid-template-columns:1fr;padding:0 20px;margin-top:-18px}.two{grid-template-columns:1fr}}
+@media print{body>*{display:none!important}body>#printSheet{display:block!important;padding:24px;font-family:Georgia,serif}#printSheet h2{color:#713d24}}
 </style>
 </head>
 <body>
@@ -26,19 +31,18 @@ section{max-width:1180px;margin:0 auto;padding:82px 22px}.section-head{display:f
 <header><nav class="nav">
 <a class="brand" href="#home"><img src="assets/school-emblem.jpg" alt="Tanta School emblem"><span><strong>TANTA SCHOOL</strong><small>AIMING HIGHER</small></span></a>
 <div class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#learning">Learning levels</a><a href="#campus">Our campus</a><a href="#portals">Portals</a></div>
-<div class="nav-actions"><button class="btn btn-light" onclick="openPortal('student')">Student login</button><button class="btn btn-primary" onclick="openPortal('teacher')">Staff portal</button><button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('show')" aria-label="Open menu">☰</button></div>
+<div class="nav-actions"><button class="btn btn-light" onclick="focusCode()">Learner results</button><button class="btn btn-primary" onclick="openTeacher()">Teacher login</button><button class="menu-btn" onclick="document.getElementById('navlinks').classList.toggle('show')" aria-label="Open menu">☰</button></div>
 </nav></header>
 
 <main id="home">
 <div class="hero"><div class="hero-wrap">
 <img class="hero-photo" src="assets/school-gate.jpg" alt="Actual photograph of Tanta School entrance">
 <div class="hero-copy"><div class="eyebrow">Welcome to Tanta School</div><h1>Learning today.<br><em>Leading tomorrow.</em></h1><p>A place where young minds are nurtured, confidence grows and every learner is encouraged to aim higher.</p>
-<div class="hero-buttons"><button class="btn btn-gold" onclick="document.getElementById('portals').scrollIntoView({behavior:'smooth'})">Access school portals →</button><button class="btn" style="background:#ffffff20;color:white;border:1px solid #ffffff75" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Discover our school</button></div>
+<div class="hero-buttons"><button class="btn btn-gold" onclick="document.getElementById('choices').scrollIntoView({behavior:'smooth'})">Access school portals →</button><button class="btn" style="background:#ffffff20;color:white;border:1px solid #ffffff75" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Discover our school</button></div>
 <div class="hero-note">BABY CLASS · RECEPTION · GRADE 1–7 &nbsp; | &nbsp; AIMING HIGHER</div></div></div></div>
-<div class="quick">
-<div class="quick-card"><div class="quick-icon">📚</div><div><strong>Early learning to Grade 7</strong><small>A learning journey from the beginning</small></div></div>
-<div class="quick-card"><div class="quick-icon">📝</div><div><strong>Digital results access</strong><small>Results for learners and families</small></div></div>
-<div class="quick-card"><div class="quick-icon">🏫</div><div><strong>One school community</strong><small>Teachers, learners and parents</small></div></div>
+<div class="choices" id="choices">
+<div class="choice"><div class="choice-top"><div class="quick-icon">🎓</div><div><h3>Learners</h3><p>Type the code from your results slip. No account needed.</p></div></div><div class="row"><input id="codeInput" placeholder="TAN-XXXX-XXXX" autocomplete="off" onkeydown="if(event.key==='Enter')findResults()"><button class="btn btn-gold" onclick="findResults()">See results</button></div></div>
+<div class="choice"><div class="choice-top"><div class="quick-icon">🧑‍🏫</div><div><h3>Teachers</h3><p>Log in to enter marks and print a code for every learner.</p></div></div><div class="row"><button class="btn btn-primary" style="flex:1" onclick="authView('login')">Log in</button><button class="btn btn-light" style="flex:1" onclick="authView('signup')">Create account</button></div></div>
 </div>
 
 <section id="about"><div class="section-head"><div><div class="kicker">Our school</div><h2>Aiming higher, together.</h2></div><p>Tanta School is presented here with its own photographs, emblem and school colours. This digital platform is designed to bring school information and academic results into one convenient place.</p></div>
@@ -59,9 +63,9 @@ section{max-width:1180px;margin:0 auto;padding:82px 22px}.section-head{display:f
 
 <div class="portal-band" id="portals"><section><div class="section-head"><div><div class="kicker">Digital school services</div><h2>Choose your portal.</h2></div><p>Dedicated access for school administrators, teachers and learners. Parent access can also be enabled as part of the full system.</p></div>
 <div class="portals">
-<article class="portal"><div class="portal-icon">🧑‍🏫</div><h3>Teacher portal</h3><p>Enter assessment marks, review class lists and prepare results for approval.</p><button class="btn btn-primary" onclick="openPortal('teacher')">Teacher sign in →</button></article>
-<article class="portal"><div class="portal-icon">🎓</div><h3>Student portal</h3><p>View published examination results and check subject-by-subject performance.</p><button class="btn btn-gold" onclick="openPortal('student')">View student results →</button></article>
-<article class="portal"><div class="portal-icon">⚙️</div><h3>Administration</h3><p>Manage school records, classes, subjects, accounts and result publication.</p><button class="btn btn-light" onclick="openPortal('admin')">Administrator access →</button></article>
+<article class="portal"><div class="portal-icon">🧑‍🏫</div><h3>Teacher portal</h3><p>Log in to enter marks. Every learner gets a code, and you can print the list.</p><button class="btn btn-primary" onclick="openTeacher()">Teacher log in →</button></article>
+<article class="portal"><div class="portal-icon">🎓</div><h3>Student portal</h3><p>Enter the code from your results slip to see your marks. No account needed.</p><button class="btn btn-gold" onclick="focusCode()">Enter learner code →</button></article>
+<article class="portal"><div class="portal-icon">⚙️</div><h3>Administration</h3><p>Manage school records, classes, subjects, accounts and result publication.</p><button class="btn btn-light" onclick="openAdmin()">Administrator access →</button></article>
 </div></section></div>
 </main>
 <footer class="footer"><div class="footer-inner"><div><strong>TANTA SCHOOL</strong><div class="motto">Aiming Higher</div></div><small>School website concept · Baby Class to Grade 7<br>© <span id="year"></span> Tanta School</small></div></footer>
@@ -71,48 +75,103 @@ section{max-width:1180px;margin:0 auto;padding:82px 22px}.section-head{display:f
 <div id="modalBody"></div>
 </div></div>
 <div class="toast" id="toast"></div>
+<div id="printSheet"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const demoResults=[
- {name:"Demo Learner One",id:"TAN001",grade:"Grade 7",subjects:[["English","82","Distinction"],["Mathematics","76","Merit"],["Integrated Science","71","Merit"],["Social Studies","68","Credit"]]},
- {name:"Demo Learner Two",id:"TAN002",grade:"Grade 5",subjects:[["English","74","Merit"],["Mathematics","69","Credit"],["Integrated Science","78","Merit"],["Social Studies","72","Merit"]]}
-];
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
-function openPortal(role){
- const modal=document.getElementById('modal'), title=document.getElementById('modalTitle'),desc=document.getElementById('modalDesc'),body=document.getElementById('modalBody');
- modal.classList.add('open');
- if(role==='student'){title.textContent='Student results portal';desc.textContent='Enter a demo student number to view sample results.';body.innerHTML=`
- <div class="hint"><b>Demonstration mode:</b> Use TAN001 or TAN002. These are fictional sample records, not real pupil results.</div>
- <div class="field"><label>Student number</label><input id="studentId" placeholder="e.g. TAN001" autocomplete="off"></div>
- <button class="btn btn-primary full" onclick="showStudentResult()">Find my results</button><div id="studentOutput"></div>`}
- else if(role==='teacher'){title.textContent='Teacher workspace';desc.textContent='A sample marks-entry screen for demonstrating the workflow.';body.innerHTML=`
- <div class="hint"><b>Demo access:</b> No password is required in this prototype. Do not enter real pupil information.</div>
- <div class="field"><label>Class</label><select id="classSelect"><option>Grade 7</option><option>Grade 6</option><option>Grade 5</option><option>Grade 4</option><option>Grade 3</option><option>Grade 2</option><option>Grade 1</option><option>Reception</option><option>Baby Class</option></select></div>
- <div class="field"><label>Subject</label><select id="subjectSelect"><option>English</option><option>Mathematics</option><option>Integrated Science</option><option>Social Studies</option><option>Creative and Technology Studies</option></select></div>
- <div class="field"><label>Examination</label><select id="examSelect"><option>End of Term 1</option><option>Mid-Term 1</option><option>End of Term 2</option><option>End of Year</option></select></div>
- <div class="field"><label>Learner name</label><input id="learnerName" placeholder="Demo learner name"></div>
- <div class="field"><label>Student number</label><input id="learnerNumber" placeholder="e.g. TAN003"></div>
- <div class="field"><label>Mark (0–100)</label><input id="learnerMark" type="number" min="0" max="100" placeholder="Enter mark"></div>
- <button class="btn btn-primary full" onclick="saveDemoMark()">Save demo mark</button><div id="teacherOutput"></div>`}
- else {title.textContent='Administration preview';desc.textContent='School management tools planned for the full system.';body.innerHTML=`
- <div class="result-card"><h4>Administrator functions</h4><table class="result-table"><tr><td>Register learners</td><td>Planned</td></tr><tr><td>Create classes and subjects</td><td>Planned</td></tr><tr><td>Manage teacher accounts</td><td>Planned</td></tr><tr><td>Approve and publish results</td><td>Planned</td></tr><tr><td>Generate report cards</td><td>Planned</td></tr></table></div>
- <div class="hint">Administrator accounts and permissions require a secure backend before this can be used by the school.</div>`}
+/* To share data between devices, paste your Supabase details here (see supabase-setup.sql). Leave empty for demo mode. */
+const SUPABASE_URL='',SUPABASE_ANON_KEY='';
+const SUBJECTS=['English','Mathematics','Integrated Science','Social Studies','Creative & Technology Studies'];
+const CLASSES=['Grade 7','Grade 6','Grade 5','Grade 4','Grade 3','Grade 2','Grade 1','Reception','Baby Class'];
+const EXAMS=['Mid-Term 1','End of Term 1','End of Term 2','End of Year'];
+const live=!!(SUPABASE_URL&&SUPABASE_ANON_KEY&&window.supabase),sb=live?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const demoNote=live?'':'<div class="hint"><b>Demo mode:</b> accounts and marks are saved only in this browser. Connect Supabase to share them across devices.</div>';
+const gradeOf=m=>m>=80?'Distinction':m>=70?'Merit':m>=60?'Credit':m>=40?'Pass':'Fail';
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3600)}
+function openModal(t,d,h,w){$('modalTitle').textContent=t;$('modalDesc').textContent=d;$('modalBody').innerHTML=h;document.querySelector('.dialog').classList.toggle('wide',!!w);$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open')}
+function focusCode(){closeModal();$('choices').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('codeInput').focus(),450)}
+function makeCode(){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',b=crypto.getRandomValues(new Uint8Array(8));let c='';for(const x of b)c+=A[x%A.length];return 'TAN-'+c.slice(0,4)+'-'+c.slice(4)}
+function normCode(s){let c=String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length===11&&c.startsWith('TAN'))c=c.slice(3);return c.length===8?'TAN-'+c.slice(0,4)+'-'+c.slice(4):null}
+
+/* Learners */
+async function findResults(){
+ const code=normCode($('codeInput').value);
+ if(!code){toast('Type the code exactly as printed, for example TAN-K7M2-9QX4.');return}
+ let r=null;
+ try{if(live){const {data,error}=await sb.rpc('get_results_by_code',{p_code:code});if(error)throw error;r=data&&data[0]}
+ else r=(ls.get('tantaResults')||[]).find(x=>x.code===code)}
+ catch(e){toast('Could not check the code. Check your connection and try again.');return}
+ if(!r){toast('No results found for that code. Check it and try again.');return}
+ const rows=r.marks.map(m=>`<tr><td>${esc(m.subject)}</td><td>${m.mark}%</td><td>${gradeOf(m.mark)}</td></tr>`).join('');
+ openModal('Your results',`${r.class_name} · ${r.exam}`,`<div class="result-card"><h4>${esc(r.learner_name)}</h4><table class="result-table"><thead><tr><th>Subject</th><th>Mark</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table></div>`);
 }
-function closeModal(){document.getElementById('modal').classList.remove('open')}
-function showStudentResult(){
- const id=(document.getElementById('studentId').value||'').trim().toUpperCase(),s=demoResults.find(x=>x.id===id),out=document.getElementById('studentOutput');
- if(!s){out.innerHTML='<div class="hint">No demo record found. Try TAN001 or TAN002.</div>';return}
- let rows=s.subjects.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}%</td><td>${a[2]}</td></tr>`).join('');
- out.innerHTML=`<div class="result-card"><h4>${s.name}</h4><div style="font-size:12px;color:#786e68;margin-bottom:10px">${s.id} · ${s.grade} · Sample results</div><table class="result-table"><thead><tr><th>Subject</th><th>Mark</th><th>Grade</th></tr></thead><tbody>${rows}</tbody></table><div class="hint">These are fictional demonstration marks.</div></div>`;
+
+/* Teachers */
+async function session(){if(live){const {data}=await sb.auth.getSession();return data.session?{email:data.session.user.email}:null}return ls.get('tantaSession')}
+async function openTeacher(){const s=await session();s?workspace(s):authView('login')}
+function authView(mode){
+ const up=mode==='signup';
+ openModal(up?'Create teacher account':'Teacher log in','Only logged-in teachers can enter results.',demoNote+
+ `<div class="tabs"><button class="${up?'':'on'}" onclick="authView('login')">Log in</button><button class="${up?'on':''}" onclick="authView('signup')">Create account</button></div>`+
+ (up?`<div class="field"><label>Full name</label><input id="aName" autocomplete="name"></div>`:'')+
+ `<div class="field"><label>Email</label><input id="aEmail" type="email" autocomplete="email"></div><div class="field"><label>Password (8 characters or more)</label><input id="aPass" type="password" autocomplete="${up?'new-password':'current-password'}"></div><button class="btn btn-primary full" onclick="doAuth('${mode}')">${up?'Create account':'Log in'}</button>`);
 }
-function saveDemoMark(){
- const name=document.getElementById('learnerName').value.trim(),id=document.getElementById('learnerNumber').value.trim(),mark=Number(document.getElementById('learnerMark').value),subject=document.getElementById('subjectSelect').value,grade=document.getElementById('classSelect').value,exam=document.getElementById('examSelect').value,out=document.getElementById('teacherOutput');
- if(!name||!id||document.getElementById('learnerMark').value===''||mark<0||mark>100){out.innerHTML='<div class="hint">Please enter a learner name, student number and a mark from 0 to 100.</div>';return}
- const saved=JSON.parse(localStorage.getItem('tantaDemoMarks')||'[]');saved.push({name,id,mark,subject,grade,exam,date:new Date().toLocaleString()});localStorage.setItem('tantaDemoMarks',JSON.stringify(saved));
- out.innerHTML=`<div class="result-card"><h4>Demo mark saved on this device</h4><p style="font-size:13px;color:#786e68;margin:5px 0">${name} · ${id}<br>${grade} · ${subject} · ${exam}<br><b>${mark}%</b></p></div>`;
- toast('Demo mark saved locally in this browser.');
+async function doAuth(mode){
+ const email=$('aEmail').value.trim().toLowerCase(),pw=$('aPass').value,name=mode==='signup'?$('aName').value.trim():'';
+ if(!email.includes('@')||pw.length<8||(mode==='signup'&&!name)){toast('Enter your '+(mode==='signup'?'name, ':'')+'email and a password of 8 characters or more.');return}
+ try{
+  if(live){
+   if(mode==='signup'){const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:name}}});if(error)throw error;if(!data.session){openModal('Check your email','We sent a link to '+email+'. Open it, then log in.','');return}}
+   else{const {error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+  }else{
+   const t=ls.get('tantaTeachers')||[],h=await sha(email+pw);
+   if(mode==='signup'){if(t.some(x=>x.email===email)){toast('That email already has an account. Log in instead.');return}t.push({email,name,h});ls.set('tantaTeachers',t)}
+   else if(!t.some(x=>x.email===email&&x.h===h)){toast('Email or password is not correct.');return}
+   ls.set('tantaSession',{email});
+  }
+  workspace({email});
+ }catch(e){toast(e.message||'Something went wrong. Try again.')}
 }
-document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+async function logout(){if(live)await sb.auth.signOut();else localStorage.removeItem('tantaSession');closeModal();toast('You are logged out.')}
+function workspace(s){
+ const opt=a=>a.map(x=>`<option>${x}</option>`).join('');
+ openModal('Enter results','Logged in as '+s.email,demoNote+
+ `<div class="two"><div class="field"><label>Class</label><select id="wClass">${opt(CLASSES)}</select></div><div class="field"><label>Examination</label><select id="wExam">${opt(EXAMS)}</select></div></div>
+ <div class="tablewrap"><table class="result-table marks"><thead><tr><th>Learner name</th>${SUBJECTS.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody id="wRows"></tbody></table></div>
+ <p class="small">Marks are out of 100. Leave a subject empty if the learner did not take it.</p>
+ <button class="btn btn-light" onclick="addRows(1)">+ Add learner</button>
+ <button class="btn btn-primary full" onclick="saveAll()">Save and make codes</button><button class="btn btn-light full" onclick="logout()">Log out</button>`,true);
+ addRows(5);
+}
+function addRows(n){for(let i=0;i<n;i++){const tr=document.createElement('tr');tr.innerHTML='<td><input class="nm" placeholder="Full name"></td>'+SUBJECTS.map(()=>'<td><input class="mk" type="number" min="0" max="100" inputmode="numeric"></td>').join('');$('wRows').appendChild(tr)}}
+async function saveAll(){
+ if(!(await session())){authView('login');return}
+ const cls=$('wClass').value,exam=$('wExam').value,out=[];
+ for(const tr of $('wRows').children){
+  const name=tr.querySelector('.nm').value.trim(),marks=[];let bad=false;
+  tr.querySelectorAll('.mk').forEach((m,i)=>{if(m.value!==''){const v=Number(m.value);if(!(v>=0&&v<=100))bad=true;marks.push({subject:SUBJECTS[i],mark:v})}});
+  if(!name&&!marks.length)continue;
+  if(!name||!marks.length||bad){toast('Each learner needs a name and at least one mark from 0 to 100.');return}
+  out.push({code:makeCode(),learner_name:name,class_name:cls,exam,marks});
+ }
+ if(!out.length){toast('Add at least one learner and their marks.');return}
+ try{if(live){const {error}=await sb.from('results').insert(out);if(error)throw error}
+ else ls.set('tantaResults',(ls.get('tantaResults')||[]).concat(out))}
+ catch(e){toast('Could not save. '+(e.message||'Try again.'));return}
+ showCodes(out);
+}
+function showCodes(list){
+ const rows=list.map(r=>`<tr><td>${esc(r.learner_name)}</td><td><b>${r.code}</b></td></tr>`).join(''),cls=list[0].class_name,exam=list[0].exam;
+ const tbl=`<table class="result-table"><thead><tr><th>Learner</th><th>Code</th></tr></thead><tbody>${rows}</tbody></table>`;
+ $('printSheet').innerHTML=`<h2>Tanta School · ${esc(cls)} · ${esc(exam)}</h2><p>To see your results, open ${esc(location.href.split('#')[0])}, type your code in the Learners box and press See results.</p>${tbl}`;
+ openModal('Codes ready',`${list.length} learner${list.length>1?'s':''} saved · ${cls} · ${exam}`,`<div class="result-card">${tbl}</div><button class="btn btn-primary full" onclick="window.print()">Print code list</button><button class="btn btn-light full" onclick="openTeacher()">Enter more results</button>`);
+}
+function openAdmin(){openModal('Administration preview','School management tools planned for the full system.',`<div class="result-card"><h4>Administrator functions</h4><table class="result-table"><tr><td>Register learners</td><td>Planned</td></tr><tr><td>Create classes and subjects</td><td>Planned</td></tr><tr><td>Manage teacher accounts</td><td>Planned</td></tr><tr><td>Generate report cards</td><td>Planned</td></tr></table></div>`)}
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 </script>
 </body></html>
